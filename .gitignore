@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Môi trường / triển khai
+.env
+.vercel/
+
+# Công cụ cục bộ
+.claude/
+.idea/
+.vscode/
+
+# Dữ liệu riêng tư & tài liệu nguồn — KHÔNG đưa lên git
+admpro/data/k65.json
+work_agy/
+*.docx
+*.pdf
+*.before-*.html

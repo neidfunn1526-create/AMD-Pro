@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>ADM-Pro · 3 hướng phong cách</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Preview chọn hướng — cùng một nội dung (header, KPI, mặt cắt kết cấu, dòng kiểm toán) trong 3 phong cách. Số liệu minh hoạ. */
+*{box-sizing:border-box;margin:0}
+body{background:#d9dde3;font:14px/1.5 "Segoe UI",system-ui,sans-serif;padding:28px;color:#222}
+h1{font-size:15px;font-weight:600;margin-bottom:4px}
+.lead{color:#555;margin-bottom:22px;max-width:70ch;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px;align-items:start}
+.cell>.tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#333}
+.cell>.pitch{font-size:13px;color:#555;margin:6px 0 0;text-wrap:pretty}
+.frame{border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+
+/* ---------- shared mini-app skeleton ---------- */
+.app .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.app .hd b{font-size:17px}
+.app .hd small{display:block;font-size:11px;opacity:.7}
+.app .btns{display:flex;gap:6px}
+.app .btns span{padding:6px 11px;font-size:12px}
+.app .body{padding:18px}
+.app .sec{font-size:12px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{padding:10px 12px}
+.kpi i{display:block;font-style:normal;font-size:11px}
+.kpi b{display:block;font-size:26px;line-height:1.15}
+.kpi u{text-decoration:none;font-size:11px}
+.row2{display:grid;grid-template-columns:150px 1fr;gap:16px}
+.xs{display:flex;flex-direction:column;gap:2px}
+.xs div{display:flex;align-items:center;justify-content:space-between;padding:0 8px;font-size:11px}
+.chk{margin-top:2px}
+.chk .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;font-size:13px}
+.chk .bar{grid-column:1/-1;height:5px;position:relative}
+.chk .bar s{position:absolute;inset:0 auto 0 0;display:block}
+.pill{font-size:11px;font-weight:600;padding:2px 9px}
+
+/* ================= A · Bản vẽ Thụy Sĩ ================= */
+.A{background:#f4f0e6;color:#16140f;font-family:Bahnschrift,"Segoe UI",sans-serif}
+.A .hd{border-bottom:2px solid #16140f}
+.A .hd b{font-size:20px;letter-spacing:-.01em;font-weight:700}
+.A .hd small{opacity:.6}
+.A .btns span{border:1px solid #16140f}
+.A .btns .go{background:#16140f;color:#f4f0e6}
+.A .sec{display:flex;align-items:baseline;gap:10px;border-top:1px solid #16140f;padding-top:6px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.A .sec em{font-style:normal;font-size:22px;letter-spacing:0;color:#c8321e}
+.A .kpi{border-top:1px solid #16140f;padding-left:0}
+.A .kpi i{text-transform:uppercase;letter-spacing:.06em;color:#6b665a}
+.A .kpi b{font-weight:600;font-size:34px;letter-spacing:-.02em}
+.A .kpi.hi b{color:#c8321e}
+.A .xs div{border:1px solid #16140f;background:transparent}
+.A .xs .l1{background:#16140f;color:#f4f0e6}
+.A .xs .l3{background:repeating-linear-gradient(135deg,transparent 0 4px,#16140f33 4px 5px)}
+.A .chk .r{border-top:1px solid #16140f55}
+.A .chk .bar{background:#16140f1a}.A .chk .bar s{background:#16140f}
+.A .pill{border:1px solid #16140f;text-transform:uppercase;letter-spacing:.08em}
+.A .pill.ok{background:#16140f;color:#f4f0e6}
+
+/* ================= B · Thiết bị Braun ================= */
+.B{background:#e7e6e2;color:#2a2a28;font-family:"Segoe UI",system-ui,sans-serif}
+.B .hd{background:#f3f2ee;border-bottom:1px solid #c9c8c2}
+.B .hd b{font-weight:600}
+.B .btns span{background:#f3f2ee;border:1px solid #bdbcb5;border-radius:3px;box-shadow:0 1px 0 #fff inset,0 1px 1px #0002}
+.B .btns .go{background:#e8561c;color:#fff;border-color:#c9430e}
+.B .body{background:#e7e6e2}
+.B .sec{font-weight:600;color:#6d6c66;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.B .kpi{background:#f3f2ee;border:1px solid #cfcec8;border-radius:4px;box-shadow:0 1px 0 #fff inset}
+.B .kpi i{color:#7a7973;letter-spacing:.04em}
+.B .kpi b{font-weight:300;font-size:30px;font-variant-numeric:tabular-nums}
+.B .kpi.hi{background:#2a2a28;color:#f3f2ee;border-color:#2a2a28}.B .kpi.hi i{color:#b5b4ad}.B .kpi.hi b{color:#ffb089}
+.B .xs div{border-radius:2px;background:#cfcec8;border:1px solid #b5b4ad}
+.B .xs .l1{background:#6d6c66;color:#f3f2ee;border-color:#55544f}.B .xs .l2{background:#9a9993;color:#fff}
+.B .xs .l3{background:#d9c7a3;border-color:#bba982}
+.B .xs .l4{background:#b8a27a;border-color:#8f7c58}
+.B .chk .r{background:#f3f2ee;border:1px solid #cfcec8;border-radius:4px;padding:9px 12px;margin-bottom:6px}
+.B .chk .bar{background:#d6d5cf;border-radius:3px}.B .chk .bar s{background:#6d6c66;border-radius:3px}
+.B .pill{border-radius:10px;background:#dfeee2;color:#2c6a3a}
+
+/* ================= C · Bảng điều khiển tối ================= */
+.C{background:#0b1117;color:#d7e1ea;font-family:"Segoe UI Variable","Segoe UI",sans-serif}
+.C .hd{background:#0f1820;border-bottom:1px solid #1d2b37}
+.C .hd b{letter-spacing:.02em}
+.C .btns span{border:1px solid #27394a;border-radius:6px;color:#9bb0c2}
+.C .btns .go{background:#19d3a2;color:#04241b;border-color:#19d3a2;font-weight:600}
+.C .sec{color:#6f8799;font-family:Consolas,"Cascadia Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.C .sec::before{content:"// ";color:#19d3a2}
+.C .kpi{background:#111c26;border:1px solid #1d2b37;border-radius:8px}
+.C .kpi i{color:#6f8799;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.C .kpi b{font-family:Consolas,"Cascadia Mono",monospace;font-weight:500;font-size:27px}
+.C .kpi.hi{border-color:#19d3a2;box-shadow:0 0 0 1px #19d3a233,0 0 18px #19d3a21f}.C .kpi.hi b{color:#19d3a2}
+.C .xs div{border-radius:4px;border:1px solid #27394a;background:#13222e;color:#9bb0c2}
+.C .xs .l1{background:#1d3a4d;color:#e6f2fb}.C .xs .l2{background:#183041}
+.C .xs .l3{background:#2a2a1c;border-color:#5b5330;color:#e3d7a3}.C .xs .l4{background:#3a3220;border-color:#7a6a3a;color:#f0e2b0}
+.C .xs .l5{background:repeating-linear-gradient(135deg,#0f1820 0 4px,#1a2733 4px 5px)}
+.C .chk .r{border-bottom:1px solid #1d2b37}
+.C .chk .bar{background:#1a2733;border-radius:3px}.C .chk .bar s{background:linear-gradient(90deg,#19d3a2,#3aa6ff);border-radius:3px}
+.C .pill{border-radius:4px;background:#19d3a222;color:#19d3a2;font-family:Consolas,monospace;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<h1>ADM-Pro · chọn hướng phong cách</h1>
+<p class="lead">Cùng một đoạn giao diện (header, thẻ kết quả chính, mặt cắt kết cấu, một dòng kiểm toán) trong ba phong cách khác hẳn nhau. Số liệu chỉ để minh hoạ, không phải kết quả tính thật.</p>
+
+<div class="grid">
+
+<div class="cell">
+  <div class="tag">A · Bản vẽ kỹ thuật (Swiss Editorial)</div>
+  <div class="frame app A">
+    <div class="hd"><div><b>ADM-Pro</b><small>Thiết kế áo đường mềm · TCCS 38:2022</small></div>
+      <div class="btns"><span>Nạp mẫu</span><span>Lưu</span><span class="go">Tính toán</span></div></div>
+    <div class="body">
+      <div class="sec"><em>06</em> Kết quả</div>
+      <div class="kpis">
+        <div class="kpi"><i>Ntt</i><b>1 842</b><u>trục xe/ngày.làn</u></div>
+        <div class="kpi hi"><i>Eyc</i><b>169</b><u>MPa</u></div>
+        <div class="kpi"><i>Ech</i><b>187</b><u>MPa</u></div>
+      </div>
+      <div class="row2">
+        <div class="xs">
+          <div class="l1" style="height:26px"><span>BTNC 12,5</span><span>5</span></div>
+          <div class="l1" style="height:34px"><span>BTNC 19</span><span>7</span></div>
+          <div style="height:46px"><span>CPĐD loại I</span><span>18</span></div>
+          <div style="height:62px"><span>CPĐD loại II</span><span>30</span></div>
+          <div class="l3" style="height:30px"><span>Nền E0 = 45</span><span></span></div>
+        </div>
+        <div class="chk">
+          <div class="r"><span>Độ võng đàn hồi · Ech ≥ Kdv·Eyc</span><span class="pill ok">Đạt</span><div class="bar"><s style="width:78%"></s></div></div>
+          <div class="r"><span>Trượt nền đất · τ ≤ Ctt/K</span><span class="pill ok">Đạt</span><div class="bar"><s style="width:55%"></s></div></div>
+          <div class="r"><span>Kéo uốn BTNC 19 · σ ≤ Rku/K</span><span class="pill ok">Đạt</span><div class="bar"><s style="width:62%"></s></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pitch">Nền kem, mực đen, một nét đỏ. Đường kẻ mảnh, số thứ tự lớn, chữ in hoa nhỏ cho nhãn. Đọc như một trang thuyết minh in sẵn, hợp với việc kết quả cuối cùng phải xuất ra Word. Nhận diện: nghiêm, ít màu. Từ khoá: chính xác · in ấn · tối giản.</p>
+</div>
+
+<div class="cell">
+  <div class="tag">B · Thiết bị đo (Dieter Rams / Braun)</div>
+  <div class="frame app B">
+    <div class="hd"><div><b>ADM-Pro</b><small>Thiết kế áo đường mềm · TCCS 38:2022</small></div>
+      <div class="btns"><span>Nạp mẫu</span><span>Lưu</span><span class="go">Tính toán</span></div></div>
+    <div class="body">
+      <div class="sec">Kết quả</div>
+      <div class="kpis">
+        <div class="kpi"><i>Ntt</i><b>1 842</b><u>trục xe/ngày.làn</u></div>
+        <div class="kpi hi"><i>Eyc</i><b>169</b><u>MPa</u></div>
+        <div class="kpi"><i>Ech</i><b>187</b><u>MPa</u></div>
+      </div>
+      <div class="row2">
+        <div class="xs">
+          <div class="l1" style="height:26px"><span>BTNC 12,5</span><span>5</span></div>
+          <div class="l2" style="height:34px"><span>BTNC 19</span><span>7</span></div>
+          <div class="l3" style="height:46px"><span>CPĐD loại I</span><span>18</span></div>
+          <div class="l4" style="height:62px"><span>CPĐD loại II</span><span>30</span></div>
+          <div style="height:30px"><span>Nền E0 = 45</span><span></span></div>
+        </div>
+        <div class="chk">
+          <div class="r"><span>Độ võng đàn hồi</span><span class="pill">Đạt</span><div class="bar"><s style="width:78%"></s></div></div>
+          <div class="r"><span>Trượt nền đất</span><span class="pill">Đạt</span><div class="bar"><s style="width:55%"></s></div></div>
+          <div class="r"><span>Kéo uốn BTNC 19</span><span class="pill">Đạt</span><div class="bar"><s style="width:62%"></s></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pitch">Xám ấm, nút có chiều sâu nhẹ, duy nhất một màu cam dành cho hành động chính. Thẻ KPI như mặt đồng hồ, số mảnh to. Dễ nhìn lâu, ít gây mỏi mắt khi nhập liệu cả buổi. Từ khoá: công năng · tĩnh · bền.</p>
+</div>
+
+<div class="cell">
+  <div class="tag">C · Bảng điều khiển tối (digital-native)</div>
+  <div class="frame app C">
+    <div class="hd"><div><b>ADM-Pro</b><small>Thiết kế áo đường mềm · TCCS 38:2022</small></div>
+      <div class="btns"><span>Nạp mẫu</span><span>Lưu</span><span class="go">Tính toán</span></div></div>
+    <div class="body">
+      <div class="sec">Kết quả</div>
+      <div class="kpis">
+        <div class="kpi"><i>Ntt</i><b>1 842</b><u>trục xe/ngày.làn</u></div>
+        <div class="kpi hi"><i>Eyc</i><b>169</b><u>MPa</u></div>
+        <div class="kpi"><i>Ech</i><b>187</b><u>MPa</u></div>
+      </div>
+      <div class="row2">
+        <div class="xs">
+          <div class="l1" style="height:26px"><span>BTNC 12,5</span><span>5</span></div>
+          <div class="l2" style="height:34px"><span>BTNC 19</span><span>7</span></div>
+          <div class="l3" style="height:46px"><span>CPĐD loại I</span><span>18</span></div>
+          <div class="l4" style="height:62px"><span>CPĐD loại II</span><span>30</span></div>
+          <div class="l5" style="height:30px"><span>Nền E0 = 45</span><span></span></div>
+        </div>
+        <div class="chk">
+          <div class="r"><span>Độ võng đàn hồi</span><span class="pill">ĐẠT</span><div class="bar"><s style="width:78%"></s></div></div>
+          <div class="r"><span>Trượt nền đất</span><span class="pill">ĐẠT</span><div class="bar"><s style="width:55%"></s></div></div>
+          <div class="r"><span>Kéo uốn BTNC 19</span><span class="pill">ĐẠT</span><div class="bar"><s style="width:62%"></s></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pitch">Nền tối xanh than, số liệu dạng mono, một màu ngọc lam phát sáng cho trạng thái và Eyc. Cảm giác công cụ kỹ thuật hiện đại, các thanh dự trữ nổi bật. Cần thêm chế độ sáng khi in. Từ khoá: hiện đại · mật độ cao · chuyên nghiệp.</p>
+</div>
+
+</div>
+</body>
+</html>

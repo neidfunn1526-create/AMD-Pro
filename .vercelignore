@@ -1,0 +1,9 @@
+tests
+docs
+work_agy
+scripts
+.github
+.claude
+*.docx
+Dockerfile
+docker-compose.yml

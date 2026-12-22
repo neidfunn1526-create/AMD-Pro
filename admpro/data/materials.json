@@ -1,0 +1,233 @@
+[
+ {
+  "table": "Bảng C.1",
+  "material": "Bê tông nhựa chặt (đá dăm ≥ 50%)",
+  "E_deflection_MPa": 420,
+  "E_shear_MPa": 300,
+  "E_flexural_MPa": "1800-2200",
+  "Rku_MPa": "2.4-2.8",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C (uốn): 1800-2200; 30°C (võng): 420; 60°C (trượt): 300. Nhựa đặc độ kim lún ≤ 90."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Bê tông nhựa chặt (đá dăm ≥ 35%)",
+  "E_deflection_MPa": 350,
+  "E_shear_MPa": 250,
+  "E_flexural_MPa": "1600-2000",
+  "Rku_MPa": "1.6-2.0",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C (uốn): 1600-2000; 30°C (võng): 350; 60°C (trượt): 250. Nhựa đặc độ kim lún ≤ 90."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Bê tông nhựa chặt (đá dăm ≥ 20%)",
+  "E_deflection_MPa": 280,
+  "E_shear_MPa": 200,
+  "E_flexural_MPa": "1200-1600",
+  "Rku_MPa": "1.2-1.6",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C (uốn): 1200-1600; 30°C (võng): 280; 60°C (trượt): 200. Nhựa đặc độ kim lún ≤ 90."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Hỗn hợp bê tông nhựa bán rỗng",
+  "E_deflection_MPa": 320,
+  "E_shear_MPa": 250,
+  "E_flexural_MPa": "1200-1600",
+  "Rku_MPa": "1.2-1.6",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C (uốn): 1200-1600; 30°C (võng): 320; 60°C (trượt): 250. Nhựa đặc độ kim lún ≤ 90."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Bê tông nhựa 4,75 mm",
+  "E_deflection_MPa": 225,
+  "E_shear_MPa": 190,
+  "E_flexural_MPa": null,
+  "Rku_MPa": "1.1-1.3",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 30°C (võng): 225; 60°C (trượt): 190; cột 10°C-15°C để trống."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Đá dăm đen nhựa đặc chêm chèn",
+  "E_deflection_MPa": 350,
+  "E_shear_MPa": null,
+  "E_flexural_MPa": "800-1000",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C: 800-1000; 30°C: 350."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Thấm nhập nhựa",
+  "E_deflection_MPa": "280-320",
+  "E_shear_MPa": null,
+  "E_flexural_MPa": "400-600",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C: 400-600; 30°C: 280-320."
+ },
+ {
+  "table": "Bảng C.1",
+  "material": "Hỗn hợp đá, sỏi trộn nhựa lỏng",
+  "E_deflection_MPa": "220-250",
+  "E_shear_MPa": null,
+  "E_flexural_MPa": "400-500",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "E ở 10°C-15°C: 400-500; 30°C: 220-250."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Đá dăm, sỏi cuội có mặt vỡ gia cố xi măng - Cường độ chịu nén ở tuổi 14 ngày ≥ 4 MPa",
+  "E_deflection_MPa": "600-800",
+  "E_shear_MPa": "600-800",
+  "E_flexural_MPa": "600-800",
+  "Rku_MPa": "0.8-0.9",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn. Cường độ chịu nén xác định theo TCVN 8858."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Đá dăm, sỏi cuội có mặt vỡ gia cố xi măng - Cường độ chịu nén ở tuổi 14 ngày ≥ 2 MPa",
+  "E_deflection_MPa": "400-500",
+  "E_shear_MPa": "400-500",
+  "E_flexural_MPa": "400-500",
+  "Rku_MPa": "0.5-0.6",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn. Cường độ chịu nén xác định theo TCVN 8858."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Đất có thành phần tốt nhất gia cố xi măng hoặc vôi 8 – 10%",
+  "E_deflection_MPa": "300-400",
+  "E_shear_MPa": "300-400",
+  "E_flexural_MPa": "300-400",
+  "Rku_MPa": "0.25-0.35",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cát và á cát gia cố xi măng - Cường độ chịu nén 14 ngày tuổi < 2 Mpa",
+  "E_deflection_MPa": 180,
+  "E_shear_MPa": 180,
+  "E_flexural_MPa": 180,
+  "Rku_MPa": "0.15-0.25",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn. Cường độ chịu nén của cát gia cố theo TCVN 8858."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cát và á cát gia cố xi măng - Cường độ chịu nén 14 ngày tuổi ≥ 2 Mpa",
+  "E_deflection_MPa": 280,
+  "E_shear_MPa": 280,
+  "E_flexural_MPa": 280,
+  "Rku_MPa": "0.4-0.5",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn. Cường độ chịu nén của cát gia cố theo TCVN 8858."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cát và á cát gia cố xi măng - Cường độ chịu nén 14 ngày tuổi > 3 Mpa",
+  "E_deflection_MPa": 350,
+  "E_shear_MPa": 350,
+  "E_flexural_MPa": 350,
+  "Rku_MPa": "0.6-0.7",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn. Cường độ chịu nén của cát gia cố theo TCVN 8858."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Á sét gia cố xi măng hoặc vôi 8 – 10%",
+  "E_deflection_MPa": "200-250",
+  "E_shear_MPa": "200-250",
+  "E_flexural_MPa": "200-250",
+  "Rku_MPa": "0.2-0.25",
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cường độ chịu nén càng cao thì lấy trị số lớn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Đá dăm nước",
+  "E_deflection_MPa": "250-300",
+  "E_shear_MPa": "250-300",
+  "E_flexural_MPa": "250-300",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Độ cứng của đá càng cao thì lấy trị số lớn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cấp phối đá dăm loại I",
+  "E_deflection_MPa": "250-300",
+  "E_shear_MPa": "250-300",
+  "E_flexural_MPa": "250-300",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Độ cứng của đá càng cao thì lấy trị số lớn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cấp phối đá dăm loại II",
+  "E_deflection_MPa": "200-250",
+  "E_shear_MPa": "200-250",
+  "E_flexural_MPa": "200-250",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Độ cứng của đá càng cao thì lấy trị số lớn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Cấp phối thiên nhiên",
+  "E_deflection_MPa": "150-200",
+  "E_shear_MPa": "150-200",
+  "E_flexural_MPa": "150-200",
+  "Rku_MPa": null,
+  "c_MPa": "0.02-0.05",
+  "phi_deg": 40,
+  "note": "Cấp phối phải phù hợp quy định ở TCVN 8857. Loại A được lấy trị số cao nhất cho đến loại E lấy trị số nhỏ nhất."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Xỉ lò chất lượng đồng đều cấp phối tốt trộn lẫn đất + cát",
+  "E_deflection_MPa": "200-250",
+  "E_shear_MPa": "200-250",
+  "E_flexural_MPa": "200-250",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Cỡ hạt lớn nhất càng lớn thì lấy trị số lớn hơn."
+ },
+ {
+  "table": "Bảng C.2",
+  "material": "Xỉ lò (không lẫn đất) có hoạt tính hoặc hoạt tính yếu",
+  "E_deflection_MPa": "200-300",
+  "E_shear_MPa": "200-300",
+  "E_flexural_MPa": "200-300",
+  "Rku_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null,
+  "note": "Xỉ hoạt tính cao lấy trị số lớn."
+ }
+]

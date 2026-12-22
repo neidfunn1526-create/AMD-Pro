@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ADM-Pro: thiết kế và kiểm toán áo đường mềm theo TCCS 38:2022/TCĐBVN">
+<meta name="theme-color" content="#f4f0e6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>ADM-Pro · Áo đường mềm TCCS 38:2022</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="34" height="34" fill="none" stroke="#16140f" stroke-width="2"/>
+      <rect x="6" y="7" width="24" height="6" fill="#16140f"/>
+      <rect x="6" y="15" width="24" height="6" fill="#16140f" fill-opacity=".55"/>
+      <rect x="6" y="23" width="24" height="6" fill="#c8321e"/>
+    </svg>
+    <div class="brand-text">
+      <h1>ADM-Pro</h1>
+      <span class="brand-sub">Thiết kế áo đường mềm · TCCS 38:2022/TCĐBVN</span>
+    </div>
+  </div>
+  <span class="sp"></span>
+  <div class="hdr-actions">
+    <button type="button" class="ghost" onclick="loadDefaults()" title="Nạp bộ số liệu mẫu bài tập lớn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+      <span>Nạp mẫu</span>
+    </button>
+    <button type="button" class="ghost" onclick="saveFile()" title="Lưu toàn bộ dữ liệu hiện tại ra tệp .json">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      <span>Lưu (.json)</span>
+    </button>
+    <button type="button" class="ghost" onclick="document.getElementById('openf').click()" title="Mở tệp dữ liệu .json đã lưu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span>Mở</span>
+    </button>
+    <input type="file" id="openf" accept=".json" style="display:none" onchange="openFile(this)">
+    <span class="hdr-sep" aria-hidden="true"></span>
+    <button type="button" id="btn-calc" class="primary btn-calc" onclick="calc()" title="Thực hiện tính toán kiểm toán áo đường mềm">
+      <span class="btn-spin" aria-hidden="true"></span>
+      <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+      <span>Tính toán</span>
+    </button>
+    <button type="button" id="btn-docx" class="outline-white" onclick="exportDocx()" title="Xuất thuyết minh tính toán ra file Word (.docx)">
+      <span class="btn-spin" aria-hidden="true"></span>
+      <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span>Xuất Word</span>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Mục lục các phần">
+    <div class="sidebar-title">Mục lục</div>
+    <nav class="nav-list" id="sidenav">
+      <a class="nav-item active" href="#sec-info" data-sec="sec-info"><span class="nav-num">1</span><span class="nav-lbl">Thông tin bìa</span></a>
+      <a class="nav-item" href="#sec-project" data-sec="sec-project"><span class="nav-num">2</span><span class="nav-lbl">Số liệu chung</span></a>
+      <a class="nav-item" href="#sec-veh" data-sec="sec-veh"><span class="nav-num">3</span><span class="nav-lbl">Thành phần xe</span></a>
+      <a class="nav-item" href="#sec-alts" data-sec="sec-alts"><span class="nav-num">4</span><span class="nav-lbl">Phương án kết cấu</span></a>
+      <a class="nav-item" href="#sec-cmp" data-sec="sec-cmp"><span class="nav-num">5</span><span class="nav-lbl">So sánh &amp; kết luận</span></a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="sec-info">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <div class="sec-head-text">
+          <h2>Thông tin bìa</h2>
+          <p class="sec-desc">Thông tin sinh viên, giảng viên và tên bài tập lớn in trên trang bìa thuyết minh.</p>
+        </div>
+      </div>
+      <div class="grid" id="info"></div>
+    </section>
+
+    <section id="sec-project">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <div class="sec-head-text">
+          <h2>Số liệu chung</h2>
+          <p class="sec-desc">Thông số giao thông, tải trọng trục tính toán, yêu cầu thiết kế và đặc trưng nền đất.</p>
+        </div>
+      </div>
+      <div class="brief-wrap">
+        <label>Mô tả đề bài (in ở mục Số liệu ban đầu)<textarea id="brief"></textarea></label>
+      </div>
+      <div class="proj-panels" id="project"></div>
+    </section>
+
+    <section id="sec-veh">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <div class="sec-head-text">
+          <h2>Thành phần xe ở năm cuối thời hạn thiết kế</h2>
+          <p class="sec-desc">Khai báo tải trọng trục trước, trục sau, cụm bánh và lưu lượng xe tính đổi về trục tiêu chuẩn.</p>
+        </div>
+      </div>
+      <div class="k65" id="k65box" hidden>
+        <div class="k65-head">
+          <div><b>Lấy số liệu theo đề cá nhân</b> <span class="hint" id="k65src"></span></div>
+          <span class="hint">Chọn số thứ tự hoặc gõ tên để tìm, rồi bấm “Áp dụng”.</span>
+        </div>
+        <div class="k65-row">
+          <input id="k65q" list="k65list" placeholder="Gõ STT hoặc tên sinh viên…" autocomplete="off">
+          <datalist id="k65list"></datalist>
+          <button type="button" class="primary small" onclick="k65Apply()" title="Điền lượng xe vào bảng bên dưới">Áp dụng vào bảng xe</button>
+        </div>
+        <div id="k65prev" class="k65-prev"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="veh">
+          <thead>
+            <tr>
+              <th class="th-txt">Loại xe</th>
+              <th class="th-num" title="Tải trọng trục trước">Trục trước (kN)</th>
+              <th class="th-num" title="Tải trọng trục sau">Trục sau (kN)</th>
+              <th class="th-num" title="Số trục sau">Số trục sau</th>
+              <th title="Cụm bánh trục sau">Cụm bánh</th>
+              <th class="th-num" title="Khoảng cách giữa các trục sau">K.cách (m)</th>
+              <th class="th-num" title="Lượng xe ở năm cuối thời hạn thiết kế">n<sub>i</sub> (xe/ngđ)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button type="button" class="small" onclick="addVeh()" title="Thêm một dòng loại xe mới">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm loại xe</span>
+        </button>
+        <span class="hint">Bỏ trống tải trục với xe con. Trục &lt; 25 kN tự bỏ qua. Trục sau cách nhau ≥ 3 m được tính là các trục riêng.</span>
+      </div>
+      <div class="k65 road-box">
+        <div class="k65-head">
+          <div><b>Quy đổi ra xe con và chọn cấp đường</b> <span class="hint">(TCVN 4054:2005, theo hướng dẫn BTL)</span></div>
+          <div class="k65-row">
+            <button type="button" class="small" onclick="roadClass()" title="Quy đổi lưu lượng bảng xe ra xe con">Quy đổi xe con</button>
+            <button type="button" class="primary small" onclick="roadApply()" title="Điền cấp đường, loại mặt, fL vào Số liệu chung">Áp dụng vào số liệu chung</button>
+          </div>
+        </div>
+        <div id="roadres" class="k65-prev"></div>
+      </div>
+    </section>
+
+    <section id="sec-alts">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <div class="sec-head-text">
+          <h2>Các phương án kết cấu</h2>
+          <p class="sec-desc">Nhập các lớp vật liệu từ trên xuống dưới kèm hình cắt kết cấu cập nhật trực tiếp.</p>
+        </div>
+      </div>
+      <div id="alts"></div>
+      <div class="row">
+        <button type="button" class="small" onclick="addAlt()" title="Thêm một phương án kết cấu mới">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Thêm phương án</span>
+        </button>
+        <span class="hint">E võng: ở 30°C · E trượt: ở 30°C (bảng cắt trượt) · E kéo uốn: ở 10–15°C. Rku và “Kiểm kéo uốn” chỉ cho lớp liền khối (BTN, ATB, CTB, đất gia cố). c / φ chỉ nhập cho lớp kém dính (cấp phối thiên nhiên, cát…) để kiểm toán cắt trượt trong lớp.</span>
+      </div>
+    </section>
+
+    <section id="sec-cmp">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <div class="sec-head-text">
+          <h2>So sánh phương án &amp; kết luận</h2>
+          <p class="sec-desc">Nội dung nhận xét về thi công, mỹ quan, môi trường và kết luận chọn phương án đưa vào file Word.</p>
+        </div>
+      </div>
+      <div class="cmp-stack">
+        <label>So sánh biện pháp thi công<textarea id="cmp_construction"></textarea></label>
+        <label>Mỹ quan, môi trường<textarea id="cmp_environment"></textarea></label>
+        <label>Kết luận<textarea id="cmp_conclusion"></textarea></label>
+      </div>
+    </section>
+
+  </main>
+  <aside class="res-pane" id="respane" aria-label="Kết quả">
+    <div class="res-bar">
+      <b>Kết quả</b><span id="nav-res-badge" class="nav-badge"></span>
+      <span class="sp"></span>
+      <label class="res-auto" title="Tự tính lại mỗi khi sửa số liệu"><input type="checkbox" id="autocalc" checked> Tự tính lại</label>
+      <span id="res-status" class="res-status"></span>
+    </div>
+    <section id="results">
+      <p class="hint">Đang chờ số liệu… Kết quả sẽ hiện ở đây và tự cập nhật khi bạn sửa số liệu bên trái.</p>
+    </section>
+  </aside>
+</div>
+
+<div id="msg" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Chỉ cấu hình công cụ. Cố ý KHÔNG có bảng [project]: Vercel sẽ lấy phụ thuộc từ requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+extend-exclude = ["work_agy", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = [
+    "E741",   # tên biến một chữ cái (l, I, O) trùng ký hiệu trong công thức
+    "E702",   # nhiều lệnh một dòng trong mã tính toán
+    "E701",
+    "UP031",  # % formatting trong chuỗi báo cáo
+    "B905",
+    "E731",   # lambda gán tên: giữ nguyên mã tính toán đã kiểm chứng
+]

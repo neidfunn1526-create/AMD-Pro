@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: adm-pro:latest
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      PORT: "${PORT:-8000}"
+      ADMPRO_DEBUG: "${ADMPRO_DEBUG:-0}"
+    # Dữ liệu riêng của lớp (không nằm trong git): bỏ chú thích dòng dưới để gắn vào container
+    # volumes:
+    #   - ./admpro/data/k65.json:/app/admpro/data/k65.json:ro
+    restart: unless-stopped

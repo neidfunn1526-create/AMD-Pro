@@ -1,0 +1,330 @@
+[
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.55",
+  "E0_MPa": 46,
+  "c_MPa": 0.038,
+  "phi_deg": 27
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.60",
+  "E0_MPa": 42,
+  "c_MPa": 0.032,
+  "phi_deg": 24
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.65",
+  "E0_MPa": 40,
+  "c_MPa": 0.028,
+  "phi_deg": 21
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.70",
+  "E0_MPa": 34,
+  "c_MPa": 0.023,
+  "phi_deg": 18
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.75",
+  "E0_MPa": 29,
+  "c_MPa": 0.019,
+  "phi_deg": 15
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.80",
+  "E0_MPa": 25,
+  "c_MPa": 0.015,
+  "phi_deg": 13
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.85",
+  "E0_MPa": 21,
+  "c_MPa": 0.013,
+  "phi_deg": 12
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét",
+  "condition": "a = 0.90",
+  "E0_MPa": 20,
+  "c_MPa": 0.012,
+  "phi_deg": 11.5
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.55",
+  "E0_MPa": 60,
+  "c_MPa": 0.038,
+  "phi_deg": 27
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.60",
+  "E0_MPa": 57,
+  "c_MPa": 0.032,
+  "phi_deg": 24
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.65",
+  "E0_MPa": 53,
+  "c_MPa": 0.028,
+  "phi_deg": 21
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.70",
+  "E0_MPa": 50,
+  "c_MPa": 0.023,
+  "phi_deg": 18
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.75",
+  "E0_MPa": 46,
+  "c_MPa": 0.019,
+  "phi_deg": 15
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.80",
+  "E0_MPa": 42,
+  "c_MPa": 0.015,
+  "phi_deg": 13
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.85",
+  "E0_MPa": 40,
+  "c_MPa": 0.013,
+  "phi_deg": 12
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Sét và á sét (đất lẫn sỏi sạn)",
+  "condition": "a = 0.90",
+  "E0_MPa": 38,
+  "c_MPa": 0.012,
+  "phi_deg": 11.5
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.55",
+  "E0_MPa": 48,
+  "c_MPa": 0.024,
+  "phi_deg": 28
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.60",
+  "E0_MPa": 45,
+  "c_MPa": 0.022,
+  "phi_deg": 26
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.65",
+  "E0_MPa": 42,
+  "c_MPa": 0.018,
+  "phi_deg": 26
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.70",
+  "E0_MPa": 37,
+  "c_MPa": 0.014,
+  "phi_deg": 25
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.75",
+  "E0_MPa": 32,
+  "c_MPa": 0.012,
+  "phi_deg": 25
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.80",
+  "E0_MPa": 27,
+  "c_MPa": 0.011,
+  "phi_deg": 24
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.85",
+  "E0_MPa": 23,
+  "c_MPa": 0.01,
+  "phi_deg": 24
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á sét nhẹ và Á cát bụi nặng",
+  "condition": "a = 0.90",
+  "E0_MPa": 22,
+  "c_MPa": 0.009,
+  "phi_deg": 23
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.55",
+  "E0_MPa": 49,
+  "c_MPa": 0.02,
+  "phi_deg": 30
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.60",
+  "E0_MPa": 45,
+  "c_MPa": 0.018,
+  "phi_deg": 28
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.65",
+  "E0_MPa": 42,
+  "c_MPa": 0.014,
+  "phi_deg": 28
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.70",
+  "E0_MPa": 38,
+  "c_MPa": 0.012,
+  "phi_deg": 27
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.75",
+  "E0_MPa": 34,
+  "c_MPa": 0.011,
+  "phi_deg": 27
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.80",
+  "E0_MPa": 32,
+  "c_MPa": 0.01,
+  "phi_deg": 26
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.85",
+  "E0_MPa": 30,
+  "c_MPa": 0.009,
+  "phi_deg": 26
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Á cát nhẹ và Á cát",
+  "condition": "a = 0.90",
+  "E0_MPa": 28,
+  "c_MPa": 0.008,
+  "phi_deg": 25
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Cát mịn",
+  "condition": "a = 0.55 - 0.90",
+  "E0_MPa": 40,
+  "c_MPa": 0.005,
+  "phi_deg": 35
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.55",
+  "E0_MPa": 51,
+  "c_MPa": 0.036,
+  "phi_deg": 17
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.60",
+  "E0_MPa": 44,
+  "c_MPa": 0.031,
+  "phi_deg": 12
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.65",
+  "E0_MPa": 40,
+  "c_MPa": 0.028,
+  "phi_deg": 14
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.70",
+  "E0_MPa": 25,
+  "c_MPa": 0.024,
+  "phi_deg": 8
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.75",
+  "E0_MPa": 23,
+  "c_MPa": 0.019,
+  "phi_deg": 11
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.80",
+  "E0_MPa": 21,
+  "c_MPa": 0.015,
+  "phi_deg": 9
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.85",
+  "E0_MPa": 16,
+  "c_MPa": 0.011,
+  "phi_deg": 7
+ },
+ {
+  "table": "Bảng B.4",
+  "soil": "Đất bazan Tây Nguyên",
+  "condition": "a = 0.90",
+  "E0_MPa": null,
+  "c_MPa": null,
+  "phi_deg": null
+ }
+]

@@ -1,0 +1,50 @@
+{
+  "source": "So lieu xe - vi du",
+  "title": "Dữ liệu ví dụ (tệp thật k65.json là dữ liệu riêng của lớp, không đưa lên git)",
+  "types": [
+    {
+      "name": "Xe con",
+      "Pf": null,
+      "Pr": null
+    },
+    {
+      "name": "Xe tải nhẹ",
+      "Pf": 18,
+      "Pr": 56
+    },
+    {
+      "name": "Xe tải vừa",
+      "Pf": 25.8,
+      "Pr": 69.6
+    },
+    {
+      "name": "Xe tải nặng",
+      "Pf": 48.2,
+      "Pr": 100
+    }
+  ],
+  "rows": [
+    {
+      "stt": 1,
+      "name": "Sinh viên mẫu A",
+      "N": 1650,
+      "pct": [
+        34,
+        31,
+        19,
+        16
+      ]
+    },
+    {
+      "stt": 2,
+      "name": "Sinh viên mẫu B",
+      "N": 1650,
+      "pct": [
+        34,
+        31,
+        19,
+        16
+      ]
+    }
+  ]
+}

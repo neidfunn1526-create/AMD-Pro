@@ -1,0 +1,199 @@
+{
+  "info": {
+    "school": "TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI",
+    "campus": "PHÂN HIỆU TẠI TP. HỒ CHÍ MINH",
+    "title": "CƠ SỞ THIẾT KẾ NỀN MẶT ĐƯỜNG Ô TÔ",
+    "gvhd": "PGS.TS. LÊ VĂN PHÚC",
+    "svth": "",
+    "lop": "",
+    "mssv": ""
+  },
+  "project": {
+    "brief": "Thiết kế sơ bộ kết cấu áo đường mềm của phần xe chạy cho một tuyến đường cấp II đồng bằng 4 làn xe, có dải phân cách giữa và có dải phân cách bên tách riêng làn dành cho xe đạp và xe thô sơ. Theo kết quả điều tra, dự báo tại năm cuối của thời hạn thiết kế 15 năm với quy luật tăng trưởng xe trung bình năm q = 6 %/năm. Tiêu chuẩn áp dụng: TCCS 38:2022/TCĐBVN.",
+    "road_class": "Cấp II",
+    "surface": "A1",
+    "fL": 0.35,
+    "fL_text": "Vì đường thiết kế có 4 làn xe và có dải phân cách giữa nên",
+    "q": 6,
+    "years": 15,
+    "P_tt": 100,
+    "D": 33,
+    "p": 0.6,
+    "Kb": 0.85,
+    "reliability": 0.9,
+    "E0": 46,
+    "c": 0.038,
+    "phi": 27,
+    "soil": "Đất dính (sét, á sét, á cát...)",
+    "eyc_min_override": ""
+  },
+  "vehicles": [
+    {
+      "name": "Xe con các loại",
+      "Pf": "",
+      "Pr": "",
+      "n_rear": "",
+      "wheel": "",
+      "spacing": "",
+      "n": 365
+    },
+    {
+      "name": "Xe buýt loại nhỏ",
+      "Pf": 26.4,
+      "Pr": 45.2,
+      "n_rear": 1,
+      "wheel": "Cụm bánh đôi",
+      "spacing": "",
+      "n": 389
+    },
+    {
+      "name": "Xe tải nhẹ",
+      "Pf": 18.0,
+      "Pr": 56.0,
+      "n_rear": 1,
+      "wheel": "Cụm bánh đôi",
+      "spacing": "",
+      "n": 753
+    },
+    {
+      "name": "Xe tải vừa",
+      "Pf": 25.8,
+      "Pr": 69.6,
+      "n_rear": 1,
+      "wheel": "Cụm bánh đôi",
+      "spacing": "",
+      "n": 437
+    },
+    {
+      "name": "Xe tải nặng I",
+      "Pf": 48.2,
+      "Pr": 100.0,
+      "n_rear": 1,
+      "wheel": "Cụm bánh đôi",
+      "spacing": "",
+      "n": 146
+    },
+    {
+      "name": "Xe tải nặng II",
+      "Pf": 45.2,
+      "Pr": 94.2,
+      "n_rear": 2,
+      "wheel": "Cụm bánh đôi",
+      "spacing": 1.4,
+      "n": 340
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Phương án 1",
+      "layers": [
+        {
+          "name": "BTNC 12,5",
+          "h": 6,
+          "Ev": 400,
+          "Et": 250,
+          "Eku": 1700,
+          "Rku": 2.8,
+          "ku_type": "btn1",
+          "tier": "mat",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "BTNC 19",
+          "h": 8,
+          "Ev": 420,
+          "Et": 300,
+          "Eku": 2000,
+          "Rku": 2.0,
+          "ku_type": "btn1",
+          "tier": "mat",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "CPĐD loại I (Dmax = 25 mm)",
+          "h": 20,
+          "Ev": 280,
+          "Et": 280,
+          "Eku": 280,
+          "Rku": 0,
+          "ku_type": "none",
+          "tier": "mong",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "CPĐD loại II (Dmax = 37,5 mm)",
+          "h": 23,
+          "Ev": 240,
+          "Et": 240,
+          "Eku": 240,
+          "Rku": 0,
+          "ku_type": "none",
+          "tier": "mong",
+          "c": "",
+          "phi": ""
+        }
+      ]
+    },
+    {
+      "name": "Phương án 2",
+      "layers": [
+        {
+          "name": "BTNC 16",
+          "h": 7,
+          "Ev": 420,
+          "Et": 280,
+          "Eku": 1800,
+          "Rku": 2.8,
+          "ku_type": "btn1",
+          "tier": "mat",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "BTNC 19",
+          "h": 8,
+          "Ev": 420,
+          "Et": 300,
+          "Eku": 2000,
+          "Rku": 2.0,
+          "ku_type": "btn1",
+          "tier": "mat",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "CPĐD gia cố xi măng",
+          "h": 15,
+          "Ev": 500,
+          "Et": 500,
+          "Eku": 500,
+          "Rku": 0.65,
+          "ku_type": "da_vc",
+          "tier": "mong",
+          "c": "",
+          "phi": ""
+        },
+        {
+          "name": "CPĐD loại II (Dmax = 37,5 mm)",
+          "h": 16,
+          "Ev": 240,
+          "Et": 240,
+          "Eku": 240,
+          "Rku": 0,
+          "ku_type": "none",
+          "tier": "mong",
+          "c": "",
+          "phi": ""
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "construction": "Phương án 1 (BTNC 12,5 dày 6 cm, BTNC 19 dày 8 cm, CPĐD loại I dày 20 cm, CPĐD loại II dày 23 cm): thi công 2 lớp BTNC thông thường, dễ thực hiện; lớp móng trên bằng CPĐD loại I dễ thi công, không cần trộn phụ gia; thiết bị gồm máy rải và lu BTNC, lu rung, lu bánh lốp; thời gian thi công nhanh do ít công đoạn, không cần bảo dưỡng; dễ kiểm soát chất lượng, phổ biến.\nPhương án 2 (BTNC 16 dày 7 cm, BTNC 19 dày 8 cm, CPĐD gia cố xi măng dày 15 cm, CPĐD loại II dày 16 cm): BTNC 16 có kết cấu hạt chặt hơn, yêu cầu cao hơn; lớp móng CPĐD gia cố xi măng yêu cầu trộn đều, kiểm soát lượng xi măng và bảo dưỡng kỹ; cần thêm trạm trộn hoặc thiết bị trộn tại chỗ, công đoạn bảo dưỡng phức tạp hơn; thời gian thi công chậm hơn do công đoạn trộn, rải, dưỡng hộ CPĐD gia cố; cần kỹ thuật cao để kiểm soát hàm lượng xi măng và độ ẩm.\n⇒ PA1: thi công nhanh, đơn giản nhưng độ cứng thấp hơn, khả năng chịu tải lâu dài kém hơn. PA2: độ bền cao, chịu tải tốt nhưng thi công phức tạp, tốn chi phí và thời gian.",
+    "environment": "Bề mặt đường êm: PA1 (+), PA2 (−). Độ bền: PA1 (−), PA2 (+). Tuyến đường có lưu lượng giao thông cao hơn: PA1 (−), PA2 (+). Thời gian duy tu, sửa chữa: PA1 (−), PA2 (+).",
+    "conclusion": "Căn cứ vào các yêu cầu về kỹ thuật, kinh tế, thi công và mỹ quan:\n+ Nếu công trình ưu tiên tiến độ thi công, chi phí đầu tư thấp thì ta chọn phương án 1, nhưng có thể dẫn đến chi phí bảo trì, duy tu sửa chữa cao trong tương lai.\n+ Nếu công trình yêu cầu về khả năng chịu lực, tuổi thọ nền mặt đường thì ta chọn phương án 2, chi phí đầu tư cao hơn nhưng sẽ tiết kiệm hơn trong dài hạn nhờ vào việc giảm thiểu bảo trì."
+  }
+}

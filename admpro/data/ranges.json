@@ -1,0 +1,267 @@
+{
+ "source": "Bảng mô đun thầy cho trên lớp (Etr 60°C, Ev 30°C, Eku 10–15°C); Rku theo lưu ý của thầy và Phụ lục C TCCS 38",
+ "items": [
+  {
+   "key": "atb",
+   "label": "CPĐD gia cố nhựa (ATB)",
+   "match": "\\batb\\b|gia co nhua|\\bdgcn\\b|tron nhua",
+   "Ev": [
+    280,
+    300
+   ],
+   "Et": [
+    220,
+    250
+   ],
+   "Eku": null,
+   "Rku": [
+    0.5,
+    0.8
+   ],
+   "note": {
+    "Eku": "thầy chưa cho; tham khảo C.1 hỗn hợp bán rỗng 1200–1600",
+    "Rku": "thầy: Ru = 0,5–0,8"
+   },
+   "def": {
+    "name": "CPĐD gia cố nhựa (ATB)",
+    "Ev": 290,
+    "Et": 235,
+    "Eku": 1400,
+    "Rku": 0.65,
+    "tier": "mong",
+    "ku_type": "btn2"
+   }
+  },
+  {
+   "key": "ctb",
+   "label": "CPĐD gia cố xi măng",
+   "match": "\\bctb\\b|\\bgcxm\\b|(cpdd|cap phoi da dam|da dam).*(gia co xi mang|gia co xm)",
+   "Ev": [
+    400,
+    600
+   ],
+   "Et": "same",
+   "Eku": "same",
+   "Rku": [
+    0.5,
+    0.8
+   ],
+   "rec": {
+    "Ev": 500
+   },
+   "rku_link": [
+    [
+     400,
+     0.5
+    ],
+    [
+     600,
+     0.8
+    ]
+   ],
+   "note": {
+    "Rku": "đồng bộ với E: E 400 → 0,5; E 500 → 0,65; E 600 → 0,8 (nội suy từ Bảng C.2)"
+   },
+   "def": {
+    "name": "CPĐD gia cố xi măng",
+    "Ev": 500,
+    "Et": 500,
+    "Eku": 500,
+    "Rku": 0.65,
+    "tier": "mong",
+    "ku_type": "da_vc"
+   }
+  },
+  {
+   "key": "btnc125",
+   "label": "BTNC 12,5",
+   "match": "(btn|be tong nhua)\\D*12[.,]5",
+   "Ev": [
+    380,
+    400
+   ],
+   "Et": [
+    230,
+    260
+   ],
+   "Eku": [
+    1600,
+    1700
+   ],
+   "Rku": [
+    1.2,
+    2.8
+   ],
+   "note": {
+    "Rku": "Bảng C.1: 1,2–2,8 (đá dăm ≥ 50 %: 2,4–2,8; ≥ 35 %: 1,6–2,0)"
+   },
+   "def": {
+    "name": "BTNC 12,5",
+    "Ev": 400,
+    "Et": 250,
+    "Eku": 1700,
+    "Rku": 2.8,
+    "tier": "mat",
+    "ku_type": "btn1"
+   }
+  },
+  {
+   "key": "btnc16",
+   "label": "BTNC 16",
+   "match": "(btn|be tong nhua)\\D*16\\b",
+   "Ev": [
+    400,
+    420
+   ],
+   "Et": [
+    240,
+    280
+   ],
+   "Eku": [
+    1700,
+    1800
+   ],
+   "Rku": [
+    1.2,
+    2.8
+   ],
+   "note": {
+    "Rku": "Bảng C.1: 1,2–2,8 (đá dăm ≥ 50 %: 2,4–2,8; ≥ 35 %: 1,6–2,0)"
+   },
+   "def": {
+    "name": "BTNC 16",
+    "Ev": 420,
+    "Et": 280,
+    "Eku": 1800,
+    "Rku": 2.8,
+    "tier": "mat",
+    "ku_type": "btn1"
+   }
+  },
+  {
+   "key": "btnc19",
+   "label": "BTNC 19",
+   "match": "(btn|be tong nhua)\\D*19\\b",
+   "Ev": [
+    400,
+    420
+   ],
+   "Et": [
+    250,
+    300
+   ],
+   "Eku": [
+    1800,
+    2000
+   ],
+   "Rku": [
+    1.2,
+    2.8
+   ],
+   "note": {
+    "Rku": "Bảng C.1: 1,2–2,8 (đá dăm ≥ 50 %: 2,4–2,8; ≥ 35 %: 1,6–2,0)"
+   },
+   "def": {
+    "name": "BTNC 19",
+    "Ev": 420,
+    "Et": 300,
+    "Eku": 2000,
+    "Rku": 2.0,
+    "tier": "mat",
+    "ku_type": "btn1"
+   }
+  },
+  {
+   "key": "cpdd2",
+   "label": "CPĐD loại II",
+   "match": "(cpdd|cap phoi da dam).*loai (ii|2)\\b",
+   "Ev": [
+    200,
+    250
+   ],
+   "Et": "same",
+   "Eku": "same",
+   "Rku": null,
+   "rec": {
+    "Ev": 240
+   },
+   "def": {
+    "name": "CPĐD loại II (Dmax = 37,5 mm)",
+    "Ev": 240,
+    "Et": 240,
+    "Eku": 240,
+    "Rku": 0,
+    "tier": "mong",
+    "ku_type": "none"
+   }
+  },
+  {
+   "key": "cpdd1",
+   "label": "CPĐD loại I",
+   "match": "(cpdd|cap phoi da dam).*loai (i|1)\\b",
+   "Ev": [
+    250,
+    300
+   ],
+   "Et": "same",
+   "Eku": "same",
+   "Rku": null,
+   "rec": {
+    "Ev": 280
+   },
+   "def": {
+    "name": "CPĐD loại I (Dmax = 25 mm)",
+    "Ev": 280,
+    "Et": 280,
+    "Eku": 280,
+    "Rku": 0,
+    "tier": "mong",
+    "ku_type": "none"
+   }
+  },
+  {
+   "key": "macadam",
+   "label": "Đá dăm Macadam (đá dăm nước)",
+   "match": "macadam|da dam nuoc",
+   "Ev": [
+    280,
+    300
+   ],
+   "Et": "same",
+   "Eku": "same",
+   "Rku": null,
+   "def": {
+    "name": "Đá dăm Macadam",
+    "Ev": 290,
+    "Et": 290,
+    "Eku": 290,
+    "Rku": 0,
+    "tier": "mong",
+    "ku_type": "none"
+   }
+  },
+  {
+   "key": "soidoi",
+   "label": "Cấp phối sỏi đồi / cấp phối thiên nhiên",
+   "match": "soi doi|cap phoi thien nhien|cap phoi tu nhien|\\bcptn\\b",
+   "Ev": [
+    150,
+    200
+   ],
+   "Et": "same",
+   "Eku": "same",
+   "Rku": null,
+   "def": {
+    "name": "Cấp phối sỏi đồi",
+    "Ev": 180,
+    "Et": 180,
+    "Eku": 180,
+    "Rku": 0,
+    "tier": "mong",
+    "ku_type": "none",
+    "c": 0.03,
+    "phi": 40
+   }
+  }
+ ]
+}
