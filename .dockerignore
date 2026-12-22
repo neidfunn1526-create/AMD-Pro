@@ -16,3 +16,4 @@ admpro/data/k65.json
 instance
 *.db
 .env
+admin_code.txt

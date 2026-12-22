@@ -28,3 +28,6 @@ instance/
 *.db
 *.db-wal
 *.db-shm
+
+# Mã admin cục bộ
+admin_code.txt

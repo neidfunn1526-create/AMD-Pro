@@ -10,3 +10,4 @@ docker-compose.yml
 instance
 *.db
 .env
+admin_code.txt
