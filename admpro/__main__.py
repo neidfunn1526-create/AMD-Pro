@@ -13,6 +13,8 @@ from .wsgi import app
 
 class ThreadedServer(ThreadingMixIn, WSGIServer):
     daemon_threads = True
+    # Windows cho phép hai chương trình cùng nghe một cổng nếu bật SO_REUSEADDR → request rơi nhầm vào bản cũ.
+    allow_reuse_address = os.name != "nt"
 
 
 class QuietHandler(WSGIRequestHandler):
@@ -34,7 +36,10 @@ def main():
             raise SystemExit(f"Lỗi cấu hình: {e}") from None
     else:
         print("!! ADMPRO_AUTH=off — đăng nhập đang TẮT (chỉ dùng cục bộ).", flush=True)
-    srv = make_server(a.host, a.port, app, server_class=ThreadedServer, handler_class=QuietHandler)
+    try:
+        srv = make_server(a.host, a.port, app, server_class=ThreadedServer, handler_class=QuietHandler)
+    except OSError as e:
+        raise SystemExit(f"Cổng {a.port} đang bị chương trình khác dùng ({e}). Hãy tắt nó hoặc chạy: python -m admpro --port {a.port + 1}") from None
     url = f"http://{'127.0.0.1' if a.host in ('0.0.0.0', '') else a.host}:{a.port}/"
     print("Đang chạy tại", url, "- nhấn Ctrl+C để dừng", flush=True)
     if not a.no_browser:
