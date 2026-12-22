@@ -44,7 +44,7 @@ pip install -r requirements-dev.txt
 python -m admpro            # http://127.0.0.1:8765  (thêm --no-browser để không tự mở trình duyệt)
 ```
 
-Trên Windows có thể bấm đúp `Chay_ADM_Pro.bat`.
+Trên Windows: bấm đúp `Chay_ADM_Pro.bat` để dùng trên máy (không đăng nhập, chỉ nghe 127.0.0.1); `Chay_ADM_Pro_co_dang_nhap.bat` để thử chế độ đăng nhập bằng mã và trang quản trị.
 
 Lần đầu chạy, nếu chưa đặt `ADMPRO_ADMIN_CODE`, hệ thống tạo **mã quản trị tạm** và in ra console một lần
 (`>>> Mã đăng nhập quản trị …`). Dữ liệu tài khoản nằm trong `instance/admpro.db` (SQLite, không đưa vào git).
