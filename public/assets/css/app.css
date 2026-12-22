@@ -1420,7 +1420,8 @@
      Dòng 3: tên in ra Word · tầng · kiểm kéo uốn (phụ, tự điền khi chọn vật liệu)
      Vạch trái: đen = tầng mặt, cát = tầng móng.
      ===================================================================== */
-  .alt-table-col { container-type: inline-size; container-name: lyrs; }
+  /* width:100% bắt buộc: container-type làm kích thước nội tại = 0, màn hình > 1500px bảng sẽ co về 0px */
+  .alt-table-col { container-type: inline-size; container-name: lyrs; width: 100%; }
   .alt table tbody { gap: 10px; }
   .alt table tbody tr {
     grid-template-columns: repeat(12, minmax(0, 1fr));
