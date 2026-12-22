@@ -180,6 +180,9 @@ async function k65Init(){
   $("#k65box").hidden = false; $("#k65src").textContent = "(" + K65.source + ", " + K65.rows.length + " sinh viên)";
   $("#k65list").innerHTML = K65.rows.map(r => `<option value="${r.stt} – ${esc(r.name)}">${r.N} xe/ngđ · ${r.pct.join(" / ")} %</option>`).join("");
   $("#k65q").addEventListener("input", k65Preview);
+  if (window.ME && window.ME.role === "student" && K65.rows.length === 1) {   // đề của chính mình: điền sẵn
+    $("#k65q").value = String(K65.rows[0].stt); k65Preview();
+  }
 }
 function renderVeh(list){ $("#veh tbody").innerHTML = list.map(vehRow).join(""); }
 function addVeh(){ $("#veh tbody").insertAdjacentHTML("beforeend", vehRow({name:"",n:""})); }
@@ -428,7 +431,13 @@ function fill(d){
   $("#cmp_conclusion").value = c.conclusion||"";
 }
 
-async function loadDefaults(){ fill(await (await fetch("/api/defaults")).json()); toast("Đã nạp số liệu mẫu (bài tập lớn)."); scheduleCalc(); }
+// Điền sẵn họ tên / lớp / MSSV của sinh viên đang đăng nhập vào trang bìa (chỉ ô còn trống).
+function applyProfile(){
+  const u = window.ME; if (!u || u.role !== "student") return;
+  const set = (k, v) => { const el = document.querySelector(`#info [data-k=${k}]`); if (el && v && !el.value) el.value = v; };
+  set("svth", u.name); set("lop", u.class_name); set("mssv", u.mssv);
+}
+async function loadDefaults(){ fill(await (await fetch("/api/defaults")).json()); applyProfile(); toast("Đã nạp số liệu mẫu (bài tập lớn)."); scheduleCalc(); }
 function saveFile(){
   const b = new Blob([JSON.stringify(collect(), null, 2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "du_lieu_BTL.json"; a.click();
@@ -796,6 +805,7 @@ async function exportDocx(){
 })();
 
 (async () => {
+  await window.sessionReady;            // chờ kiểm tra đăng nhập (session.js)
   OPT = await (await fetch("/api/options")).json();
   try { MATS = await (await fetch("/api/materials")).json(); } catch(e) { MATS = []; }
   try { RANGES = (await (await fetch("/api/ranges")).json()).items || []; } catch(e) { RANGES = []; }

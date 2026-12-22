@@ -22,3 +22,9 @@ work_agy/
 *.docx
 *.pdf
 *.before-*.html
+
+# Cơ sở dữ liệu cục bộ
+instance/
+*.db
+*.db-wal
+*.db-shm

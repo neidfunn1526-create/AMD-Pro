@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f0e6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Quản trị · ADM-Pro</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/auth.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="34" height="34" fill="none" stroke="#16140f" stroke-width="2"/>
+      <rect x="6" y="7" width="24" height="6" fill="#16140f"/>
+      <rect x="6" y="15" width="24" height="6" fill="#16140f" fill-opacity=".55"/>
+      <rect x="6" y="23" width="24" height="6" fill="#c8321e"/>
+    </svg>
+    <div class="brand-text">
+      <h1>ADM-Pro · Quản trị</h1>
+      <span class="brand-sub">Mã đăng nhập, người dùng và nhật ký</span>
+    </div>
+  </div>
+  <span class="sp"></span>
+  <div class="hdr-actions">
+    <a class="btn-link hdr-link" href="/" title="Quay lại trang tính toán">← Trang tính toán</a>
+    <div id="user-chip" class="user-chip"></div>
+  </div>
+</header>
+
+<div class="adm" id="adm" hidden>
+  <nav class="adm-tabs" aria-label="Mục quản trị">
+    <a class="nav-item active" href="#tong-quan" data-tab="tong-quan"><span class="nav-num">1</span><span class="nav-lbl">Tổng quan</span></a>
+    <a class="nav-item" href="#ma-dang-nhap" data-tab="ma-dang-nhap"><span class="nav-num">2</span><span class="nav-lbl">Mã đăng nhập</span></a>
+    <a class="nav-item" href="#nhat-ky" data-tab="nhat-ky"><span class="nav-num">3</span><span class="nav-lbl">Nhật ký</span></a>
+  </nav>
+
+  <!-- 1. Tổng quan -->
+  <section id="tab-tong-quan" class="tab">
+    <div class="sec-head"><span class="sec-num">1</span><div class="sec-head-text"><h2>Tổng quan</h2>
+      <p class="sec-desc">Số liệu sử dụng hệ thống. Làm mới mỗi lần mở trang.</p></div></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="two-col">
+      <div><h3 class="mini-title">Lượt đăng nhập 14 ngày gần nhất</h3><div id="chart" class="chart"></div></div>
+      <div><h3 class="mini-title">Hoạt động gần đây</h3><ul id="recent" class="recent"></ul></div>
+    </div>
+  </section>
+
+  <!-- 2. Mã đăng nhập -->
+  <section id="tab-ma-dang-nhap" class="tab" hidden>
+    <div class="sec-head"><span class="sec-num">2</span><div class="sec-head-text"><h2>Mã đăng nhập</h2>
+      <p class="sec-desc">Mỗi người một mã. Hệ thống chỉ lưu bản băm nên mã chỉ hiện một lần khi tạo hoặc đặt lại.</p></div></div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Tìm theo tên, MSSV, lớp…" aria-label="Tìm người dùng">
+      <select id="f-role" aria-label="Lọc vai trò"><option value="">Mọi vai trò</option><option value="student">Sinh viên</option><option value="admin">Quản trị</option></select>
+      <select id="f-status" aria-label="Lọc trạng thái"><option value="">Mọi trạng thái</option><option value="active">Đang dùng</option><option value="disabled">Đã khoá</option><option value="expired">Hết hạn</option></select>
+      <span class="sp"></span>
+      <button type="button" id="btn-csv" title="Tải danh sách đang hiển thị (không kèm mã)">Xuất CSV</button>
+      <button type="button" id="btn-bulk">Nhập danh sách</button>
+      <button type="button" id="btn-add" class="primary">+ Thêm người dùng</button>
+    </div>
+    <div class="tbl-wrap"><table id="users">
+      <thead><tr>
+        <th class="th-num">STT</th><th class="th-txt">Họ tên</th><th class="th-txt">MSSV</th><th class="th-txt">Lớp</th>
+        <th class="th-txt">Vai trò</th><th class="th-txt">Trạng thái</th><th class="th-txt">Hết hạn</th>
+        <th class="th-txt">Đăng nhập gần nhất</th><th class="th-num">Word</th><th class="th-txt">Mã</th><th></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint" id="users-count"></p>
+  </section>
+
+  <!-- 3. Nhật ký -->
+  <section id="tab-nhat-ky" class="tab" hidden>
+    <div class="sec-head"><span class="sec-num">3</span><div class="sec-head-text"><h2>Nhật ký</h2>
+      <p class="sec-desc">Đăng nhập, sai mã, xuất Word và thao tác quản trị. Không ghi mã người dùng nhập.</p></div></div>
+    <div class="toolbar">
+      <select id="e-kind" aria-label="Lọc loại sự kiện"><option value="">Mọi sự kiện</option></select>
+      <select id="e-limit" aria-label="Số dòng"><option>100</option><option>200</option><option>500</option></select>
+      <span class="sp"></span>
+      <button type="button" id="btn-refresh">Làm mới</button>
+    </div>
+    <div class="tbl-wrap"><table id="events">
+      <thead><tr><th class="th-txt">Thời gian</th><th class="th-txt">Người dùng</th><th class="th-txt">Sự kiện</th><th class="th-txt">Chi tiết</th><th class="th-txt">IP</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</div>
+
+<div id="denied" class="adm denied" hidden>
+  <p>Bạn không có quyền vào trang quản trị.</p><a class="btn-link" href="/">← Về trang tính toán</a>
+</div>
+
+<!-- Hộp thoại: thêm/sửa -->
+<dialog id="dlg-user">
+  <form method="dialog" id="form-user">
+    <h3 id="dlg-user-title">Thêm người dùng</h3>
+    <div class="fields">
+      <label class="span-2">Họ tên *<input name="name" required maxlength="100"></label>
+      <label>MSSV<input name="mssv" maxlength="30"></label>
+      <label>Lớp<input name="class_name" maxlength="30"></label>
+      <label>STT trong đề cá nhân<input name="stt" type="number" min="1" max="9999" placeholder="liên kết với k65.json"></label>
+      <label>Vai trò<select name="role"><option value="student">Sinh viên</option><option value="admin">Quản trị</option></select></label>
+      <label>Hết hạn (để trống = không hết hạn)<input name="expires_at" type="date"></label>
+      <label class="span-2">Ghi chú<input name="note" maxlength="300"></label>
+    </div>
+    <div class="dlg-err" id="user-err" hidden></div>
+    <div class="dlg-actions"><button type="button" data-close>Huỷ</button><button type="submit" class="primary" id="user-save">Lưu</button></div>
+  </form>
+</dialog>
+
+<!-- Hộp thoại: nhập danh sách -->
+<dialog id="dlg-bulk">
+  <form method="dialog" id="form-bulk">
+    <h3>Nhập danh sách &amp; tạo mã hàng loạt</h3>
+    <p class="hint">Mỗi dòng một người: <code>Họ tên, MSSV, Lớp, STT</code> (ngăn bằng dấu phẩy, chấm phẩy hoặc Tab — dán thẳng từ Excel được). MSSV, Lớp, STT có thể bỏ trống. Tối đa 500 dòng.</p>
+    <textarea id="bulk-text" rows="10" spellcheck="false" placeholder="Nguyễn Văn A, 6351010001, CD65, 3&#10;Trần Thị B, 6351010002, CD65, 4"></textarea>
+    <div class="fields">
+      <label class="check"><input type="checkbox" id="bulk-header"> Dòng đầu là tiêu đề</label>
+      <label>Hết hạn (tuỳ chọn)<input type="date" id="bulk-exp"></label>
+    </div>
+    <div class="dlg-err" id="bulk-err" hidden></div>
+    <p class="hint" id="bulk-count"></p>
+    <div class="dlg-actions"><button type="button" data-close>Huỷ</button><button type="submit" class="primary" id="bulk-save">Tạo mã</button></div>
+  </form>
+</dialog>
+
+<!-- Hộp thoại: hiện mã vừa tạo -->
+<dialog id="dlg-codes">
+  <h3 id="codes-title">Mã vừa tạo</h3>
+  <p class="warn-line">Hãy lưu lại ngay: sau khi đóng cửa sổ này sẽ không xem lại được mã gốc (chỉ có thể đặt lại mã mới).</p>
+  <div class="codes-scroll"><table id="codes-table"><thead><tr><th class="th-txt">Họ tên</th><th class="th-txt">MSSV</th><th class="th-txt">Lớp</th><th class="th-txt">Mã đăng nhập</th></tr></thead><tbody></tbody></table></div>
+  <div class="dlg-actions">
+    <button type="button" id="codes-copy">Sao chép</button>
+    <button type="button" id="codes-csv">Tải CSV</button>
+    <button type="button" id="codes-print">In phiếu mã</button>
+    <button type="button" class="primary" data-close>Đã lưu, đóng</button>
+  </div>
+</dialog>
+
+<div id="print-sheet" aria-hidden="true"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<script src="/assets/js/session.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

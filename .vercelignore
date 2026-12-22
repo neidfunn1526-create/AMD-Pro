@@ -7,3 +7,6 @@ scripts
 *.docx
 Dockerfile
 docker-compose.yml
+instance
+*.db
+.env

@@ -7,7 +7,17 @@ services:
     environment:
       PORT: "${PORT:-8000}"
       ADMPRO_DEBUG: "${ADMPRO_DEBUG:-0}"
-    # Dữ liệu riêng của lớp (không nằm trong git): bỏ chú thích dòng dưới để gắn vào container
-    # volumes:
-    #   - ./admpro/data/k65.json:/app/admpro/data/k65.json:ro
+      # Bắt buộc ở chế độ production (đặt trong .env, không commit):
+      ADMPRO_SECRET: "${ADMPRO_SECRET:?Cần đặt ADMPRO_SECRET trong .env}"
+      ADMPRO_ADMIN_CODE: "${ADMPRO_ADMIN_CODE:?Cần đặt ADMPRO_ADMIN_CODE trong .env}"
+      # Muốn dùng Postgres thay cho SQLite thì đặt DATABASE_URL trong .env
+      DATABASE_URL: "${DATABASE_URL:-}"
+      ADMPRO_TRUST_PROXY: "${ADMPRO_TRUST_PROXY:-1}"
+    volumes:
+      - admpro-data:/data            # SQLite (tài khoản, nhật ký) nằm ở đây khi không dùng Postgres
+      # Dữ liệu riêng của lớp (không nằm trong git): bỏ chú thích dòng dưới để gắn vào container
+      # - ./admpro/data/k65.json:/app/admpro/data/k65.json:ro
     restart: unless-stopped
+
+volumes:
+  admpro-data:

@@ -6,6 +6,8 @@ import webbrowser
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
+from . import auth
+from . import store as _store
 from .wsgi import app
 
 
@@ -25,6 +27,13 @@ def main():
     ap.add_argument("--no-browser", action="store_true", help="không tự mở trình duyệt")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    if auth.auth_enabled():
+        try:
+            auth.bootstrap()                # tạo/đồng bộ tài khoản quản trị (in mã tạm nếu chưa đặt ADMPRO_ADMIN_CODE)
+        except _store.ConfigError as e:
+            raise SystemExit(f"Lỗi cấu hình: {e}") from None
+    else:
+        print("!! ADMPRO_AUTH=off — đăng nhập đang TẮT (chỉ dùng cục bộ).", flush=True)
     srv = make_server(a.host, a.port, app, server_class=ThreadedServer, handler_class=QuietHandler)
     url = f"http://{'127.0.0.1' if a.host in ('0.0.0.0', '') else a.host}:{a.port}/"
     print("Đang chạy tại", url, "- nhấn Ctrl+C để dừng", flush=True)

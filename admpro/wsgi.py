@@ -3,142 +3,92 @@
     gunicorn admpro.wsgi:app          # máy chủ production
     python -m admpro                  # chạy cục bộ
 
-Điểm cuối:
-    GET  /api/health | /api/options | /api/defaults | /api/materials | /api/ranges | /api/soils | /api/k65
-    POST /api/class | /api/calc | /api/docx
+Điểm cuối (xem README):
+    công khai : GET /api/health · POST /api/auth/login · POST /api/auth/logout
+    đăng nhập : GET /api/auth/me · /api/options · /api/defaults … · POST /api/class · /api/calc · /api/docx
+    quản trị  : /api/admin/*
 Các đường dẫn khác được phục vụ từ thư mục public/ (trên Vercel, CDN đã phục vụ sẵn phần này).
 """
-import json
 import logging
 import mimetypes
 import os
-import traceback
-from urllib.parse import quote
 
-from . import __version__, service
+from . import auth, routes_admin, routes_auth, routes_core
+from . import store as _store
+from .web import HttpError, Request, Response, Router, json_response
 
 log = logging.getLogger("admpro")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUBLIC_DIR = os.path.join(ROOT, "public")
-MAX_BODY = int(os.environ.get("ADMPRO_MAX_BODY", 2 * 1024 * 1024))       # 2 MB là quá đủ cho một bộ số liệu
-DEBUG = os.environ.get("ADMPRO_DEBUG", "").lower() in ("1", "true", "yes")
+PUBLIC_DIR = os.path.realpath(os.path.join(ROOT, "public"))
 
-JSON = "application/json; charset=utf-8"
-DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 SECURITY_HEADERS = [
     ("X-Content-Type-Options", "nosniff"),
     ("X-Frame-Options", "DENY"),
     ("Referrer-Policy", "no-referrer"),
 ]
-STATUS = {200: "OK", 400: "Bad Request", 404: "Not Found", 405: "Method Not Allowed",
-          411: "Length Required", 413: "Payload Too Large", 500: "Internal Server Error"}
+STATUS = {200: "OK", 201: "Created", 308: "Permanent Redirect", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden",
+          404: "Not Found", 405: "Method Not Allowed", 411: "Length Required", 413: "Payload Too Large",
+          429: "Too Many Requests", 500: "Internal Server Error", 503: "Service Unavailable"}
+
+ROUTER = Router()
+for _mod in (routes_core, routes_auth, routes_admin):
+    _mod.register(ROUTER)
 
 
-class HttpError(Exception):
-    def __init__(self, code, message, **extra):
-        super().__init__(message)
-        self.code, self.extra = code, extra
+def _dispatch(req):
+    func, access, params = ROUTER.match(req.method, req.path)
+    if req.method not in ("GET", "HEAD") and not req.same_origin():
+        raise HttpError(403, "Yêu cầu từ nguồn không hợp lệ.")
+    if access != "public":
+        req.user = auth.current_user(req)
+        if req.user is None:
+            raise HttpError(401, "Cần đăng nhập.", login=True)
+        if access == "admin" and req.user["role"] != "admin":
+            raise HttpError(403, "Chỉ quản trị viên được dùng chức năng này.")
+    return func(req, **params)
 
 
-def _json(obj):
-    return json.dumps(obj, ensure_ascii=False).encode()
-
-
-def _read_json(environ):
-    try:
-        n = int(environ.get("CONTENT_LENGTH") or 0)
-    except ValueError:
-        raise HttpError(400, "Content-Length không hợp lệ.") from None
-    if n <= 0:
-        raise HttpError(411, "Thiếu nội dung yêu cầu.")
-    if n > MAX_BODY:
-        raise HttpError(413, "Dữ liệu gửi lên quá lớn.")
-    try:
-        data = json.loads(environ["wsgi.input"].read(n).decode("utf-8"))
-    except (UnicodeDecodeError, ValueError):
-        raise HttpError(400, "Nội dung yêu cầu không phải JSON hợp lệ.") from None
-    if not isinstance(data, dict):
-        raise HttpError(400, "Nội dung yêu cầu phải là một đối tượng JSON.")
-    return data
-
-
-# ---- tuyến API -------------------------------------------------------------
-def _get_api(name):
-    if name == "health":
-        return 200, JSON, _json(dict(status="ok", version=__version__)), {"Cache-Control": "no-store"}
-    if name == "options":
-        return 200, JSON, service.options_json(), {"Cache-Control": "public, max-age=300"}
-    body = service.data_bytes(name)
-    if body is None:
-        raise HttpError(404, "Không có điểm cuối này.")
-    return 200, JSON, body, {"Cache-Control": "public, max-age=300"}
-
-
-def _post_api(name, environ):
-    inp = _read_json(environ)
-    hdr = {"Cache-Control": "no-store"}
-    try:
-        if name == "class":
-            return 200, JSON, service.classify(inp), hdr
-        if name == "calc":
-            return 200, JSON, service.calc_json(inp), hdr
-        if name == "docx":
-            data, fname = service.docx_bytes(inp)
-            hdr["Content-Disposition"] = f"attachment; filename=\"BTL_ao_duong.docx\"; filename*=UTF-8''{quote(fname)}"
-            return 200, DOCX, data, hdr
-    except service.InputError as e:
-        raise HttpError(400, str(e), issues=e.issues) from e
-    except HttpError:
-        raise
-    except Exception as e:                      # lỗi tính toán: báo cho người dùng, ghi log đầy đủ
-        log.exception("Lỗi khi xử lý /api/%s", name)
-        extra = dict(trace=traceback.format_exc()) if DEBUG else {}
-        raise HttpError(400, str(e), **extra) from e
-    raise HttpError(404, "Không có điểm cuối này.")
-
-
-# ---- tệp tĩnh --------------------------------------------------------------
 def _static(path):
     rel = "index.html" if path in ("", "/") else path.lstrip("/")
     full = os.path.realpath(os.path.join(PUBLIC_DIR, rel))
-    if not full.startswith(os.path.realpath(PUBLIC_DIR) + os.sep) or not os.path.isfile(full):
+    if full != PUBLIC_DIR and not full.startswith(PUBLIC_DIR + os.sep):
+        raise HttpError(404, "Không tìm thấy trang.")
+    if os.path.isdir(full):
+        if not path.endswith("/"):
+            return Response(b"", 308, "text/plain", {"Location": path + "/"})
+        full = os.path.join(full, "index.html")
+    if not os.path.isfile(full):
         raise HttpError(404, "Không tìm thấy trang.")
     ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
     if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
         ctype += "; charset=utf-8"
     with open(full, "rb") as f:
         body = f.read()
-    cache = "no-cache" if full.endswith(".html") else "public, max-age=3600"
-    return 200, ctype, body, {"Cache-Control": cache}
+    return Response(body, 200, ctype, {"Cache-Control": "public, max-age=3600" if full.endswith((".svg", ".png", ".ico", ".woff2")) else "no-cache"})
 
 
 def app(environ, start_response):
-    method = environ.get("REQUEST_METHOD", "GET").upper()
-    path = environ.get("PATH_INFO", "/") or "/"
+    req = Request(environ)
     try:
-        if path.startswith("/api/"):
-            name = path[5:].strip("/")
-            if method == "GET":
-                code, ctype, body, extra = _get_api(name)
-            elif method == "POST":
-                code, ctype, body, extra = _post_api(name, environ)
-            else:
-                raise HttpError(405, "Phương thức không được hỗ trợ.")
-        elif method in ("GET", "HEAD"):
-            code, ctype, body, extra = _static(path)
+        if req.path.startswith("/api/"):
+            resp = _dispatch(req)
+        elif req.method in ("GET", "HEAD"):
+            resp = _static(req.path)
         else:
             raise HttpError(405, "Phương thức không được hỗ trợ.")
     except HttpError as e:
-        code, ctype, extra = e.code, JSON, {"Cache-Control": "no-store"}
-        body = _json(dict(error=str(e), **e.extra))
+        resp = json_response(dict(error=str(e), **e.extra), e.code)
+    except _store.ConfigError as e:
+        log.error("Cấu hình: %s", e)
+        resp = json_response(dict(error=str(e), config=True), 503)
     except Exception:
         log.exception("Lỗi không lường trước")
-        code, ctype, extra = 500, JSON, {"Cache-Control": "no-store"}
-        body = _json(dict(error="Lỗi máy chủ."))
-    headers = [("Content-Type", ctype), ("Content-Length", str(len(body)))] + SECURITY_HEADERS + list(extra.items())
-    start_response(f"{code} {STATUS.get(code, 'Error')}", headers)
-    return [b""] if method == "HEAD" else [body]
+        resp = json_response(dict(error="Lỗi máy chủ."), 500)
+    headers = [("Content-Type", resp.ctype), ("Content-Length", str(len(resp.body)))] + SECURITY_HEADERS
+    headers += list(resp.headers.items()) + [("Set-Cookie", c) for c in req.set_cookies]
+    start_response(f"{resp.status} {STATUS.get(resp.status, 'Error')}", headers)
+    return [b""] if req.method == "HEAD" else [resp.body]
 
 
 application = app      # tên mà một số nền tảng tìm

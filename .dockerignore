@@ -13,3 +13,6 @@ scripts
 *.docx
 .env
 admpro/data/k65.json
+instance
+*.db
+.env

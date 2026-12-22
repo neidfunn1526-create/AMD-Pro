@@ -1,0 +1,85 @@
+/* Trang quản trị — dùng biến và thành phần của app.css (phong cách bản vẽ kỹ thuật) */
+header { position: static; }
+.hdr-link { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500; }
+.hdr-link:hover { background: var(--ink); color: var(--bg); }
+.adm { max-width: 1280px; margin: 0 auto; padding: 16px 24px 80px; }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 14px; }
+.adm-tabs .nav-item { padding: 6px 14px 6px 8px; }
+.tab[hidden], .adm[hidden], .denied[hidden] { display: none; }
+.denied { text-align: center; padding-top: 80px; }
+.sp { flex: 1; }
+
+/* Ô số liệu */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.tile { border-top: 1px solid var(--ink); padding: 8px 2px 4px; }
+.tile .l { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.tile .v { font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 11.5px; color: var(--mute); }
+.tile.hi { border-top: 3px solid var(--primary); } .tile.hi .v { color: var(--primary); }
+.two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+.mini-title { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; border-top: 1px solid var(--ink); padding-top: 8px; }
+
+.chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding: 0 2px 22px; border-bottom: 1px solid var(--ink); position: relative; }
+.chart .bar { flex: 1; background: var(--ink); min-height: 2px; position: relative; }
+.chart .bar.zero { background: var(--line-strong); }
+.chart .bar b { position: absolute; top: -17px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 600; }
+.chart .bar span { position: absolute; bottom: -19px; left: 0; right: 0; text-align: center; font-size: 10px; color: var(--mute); white-space: nowrap; }
+.chart-empty { color: var(--mute); font-size: 13px; align-self: center; margin: auto; }
+.recent { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.recent li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.recent time { color: var(--mute); font-size: 11.5px; min-width: 78px; font-variant-numeric: tabular-nums; }
+.recent .ev { font-weight: 600; }
+
+/* Thanh công cụ + bảng */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar input[type=search] { width: 260px; max-width: 100%; }
+.toolbar select { width: auto; }
+#users td, #events td { padding: 7px 8px; vertical-align: middle; font-size: 13px; }
+#users td.num, #users th.th-num { text-align: right; font-variant-numeric: tabular-nums; }
+#users td, #events td, #users th.th-txt, #events th.th-txt { text-align: left; }
+#users td.num, #users th.th-num { text-align: right; }
+#users td.nm { font-weight: 600; }
+#users tr.is-off td { color: var(--mute); }
+.code-hint { font-family: Consolas, "Cascadia Mono", monospace; letter-spacing: .06em; color: var(--mute); }
+.pill { display: inline-block; padding: 1px 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--ink); }
+.pill.active { background: var(--ink); color: var(--bg); }
+.pill.disabled { background: var(--primary); border-color: var(--primary); color: #fff; }
+.pill.expired { background: transparent; color: var(--primary); border-color: var(--primary); }
+.pill.admin { background: transparent; }
+.row-acts { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+.row-acts button { padding: 3px 9px; font-size: 12px; }
+.row-acts button.danger:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: #fff; }
+.k-login { color: var(--ink); } .k-login_fail { color: var(--primary); font-weight: 700; } .k-docx { font-weight: 600; }
+
+/* Hộp thoại */
+dialog { border: 1px solid var(--ink); border-top: 4px solid var(--ink); padding: 22px 24px; background: var(--card); color: var(--ink); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
+dialog::backdrop { background: rgba(22, 20, 15, .45); }
+dialog h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.fields .span-2 { grid-column: 1 / -1; }
+.fields label.check { flex-direction: row; align-items: center; gap: 8px; }
+.fields label.check input { width: auto; }
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
+.dlg-err { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: 13px; }
+dialog textarea { width: 100%; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; }
+dialog code { background: var(--surface-subtle); padding: 0 4px; }
+.warn-line { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--sand); background: var(--surface-subtle); font-size: 13px; }
+.codes-scroll { max-height: 46vh; overflow: auto; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+#codes-table td { padding: 6px 8px; font-size: 13px; }
+#codes-table td.code { font: 700 17px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .14em; white-space: nowrap; }
+
+/* Phiếu mã in ra giấy */
+#print-sheet { display: none; }
+@media print {
+  body.printing-codes > *:not(#print-sheet) { display: none !important; }
+  body.printing-codes { background: #fff; }
+  body.printing-codes #print-sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm 8mm; padding: 6mm; }
+  .slip { border: 1px solid #000; padding: 6mm 7mm; break-inside: avoid; font-family: Bahnschrift, "Segoe UI", sans-serif; }
+  .slip .t { font-size: 9pt; text-transform: uppercase; letter-spacing: .12em; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 3mm; }
+  .slip .n { font-size: 13pt; font-weight: 700; }
+  .slip .m { font-size: 9.5pt; color: #333; margin-bottom: 3mm; }
+  .slip .c { font: 700 18pt/1 Consolas, monospace; letter-spacing: .18em; padding: 3mm 0; }
+  .slip .u { font-size: 8.5pt; color: #333; }
+}

@@ -3,4 +3,5 @@ numpy>=1.26,<3
 scipy>=1.11,<2
 python-docx>=1.1,<2
 matplotlib>=3.8,<4
+psycopg[binary]>=3.1,<4      # chỉ dùng khi đặt DATABASE_URL (Postgres)
 gunicorn>=22; sys_platform != "win32"

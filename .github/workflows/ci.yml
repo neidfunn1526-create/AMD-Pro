@@ -32,6 +32,8 @@ jobs:
         run: docker build -t adm-pro:ci .
       - name: Smoke test
         run: |
-          docker run -d --name admpro -p 8000:8000 adm-pro:ci
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health && exit 0; sleep 2; done
+          docker run -d --name admpro -p 8000:8000 -e ADMPRO_SECRET=ci-secret-ci-secret-ci-secret -e ADMPRO_ADMIN_CODE=CI-ADMIN-CODE-2026 adm-pro:ci
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health && break; sleep 2; done
+          curl -fsS -c jar -H 'Content-Type: application/json' -d '{"code":"CI-ADMIN-CODE-2026"}' http://127.0.0.1:8000/api/auth/login
+          curl -fsS -b jar http://127.0.0.1:8000/api/admin/stats && exit 0
           docker logs admpro; exit 1

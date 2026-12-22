@@ -5,7 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     MPLCONFIGDIR=/tmp/mpl \
-    PORT=8000
+    PORT=8000 \
+    ADMPRO_ENV=production \
+    ADMPRO_DB=/data/admpro.db
 
 WORKDIR /app
 
@@ -16,7 +18,8 @@ COPY admpro ./admpro
 COPY public ./public
 
 RUN useradd --system --uid 10001 --no-create-home app \
- && chown -R app:app /app
+ && mkdir -p /data && chown -R app:app /app /data
+VOLUME /data
 USER app
 
 EXPOSE 8000

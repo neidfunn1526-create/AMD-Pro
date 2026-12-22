@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f0e6">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>Đăng nhập · ADM-Pro</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+<body class="auth-body">
+<div class="login">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg class="brand-logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" fill="none" stroke="#16140f" stroke-width="2"/>
+        <rect x="6" y="7" width="24" height="6" fill="#16140f"/>
+        <rect x="6" y="15" width="24" height="6" fill="#16140f" fill-opacity=".55"/>
+        <rect x="6" y="23" width="24" height="6" fill="#c8321e"/>
+      </svg>
+      <div>
+        <div class="login-name">ADM-Pro</div>
+        <div class="login-sub">Thiết kế áo đường mềm · TCCS 38:2022/TCĐBVN</div>
+      </div>
+    </div>
+
+    <div class="login-title"><span class="login-num">01</span><h1>Đăng nhập bằng mã</h1></div>
+    <p class="login-desc">Nhập mã đăng nhập do giảng viên cấp. Mã gồm 10 ký tự chữ và số, không phân biệt hoa thường.</p>
+
+    <form id="login-form" autocomplete="off" novalidate>
+      <label for="code">Mã đăng nhập</label>
+      <input id="code" name="code" class="code-input" type="text" inputmode="text" placeholder="XXXXX-XXXXX"
+             maxlength="48" spellcheck="false" autocapitalize="characters" autocomplete="off" autofocus required>
+      <div id="login-err" class="login-err" role="alert" hidden></div>
+      <button type="submit" id="login-go" class="primary login-go">
+        <span class="btn-spin" aria-hidden="true"></span><span>Vào hệ thống</span>
+      </button>
+    </form>
+
+    <p class="login-foot">Chưa có mã hoặc mã hết hạn? Liên hệ giảng viên phụ trách để được cấp lại.</p>
+  </div>
+</div>
+<script src="/assets/js/login.js"></script>
+</body>
+</html>

@@ -137,3 +137,18 @@ def docx_bytes(inp):
     data = report.build(inp, tr, eyc, res, [a["name"] for a in inp["alternatives"]])
     who = (inp["info"].get("svth") or "BTL").replace(" ", "_")
     return data, f"BTL_ao_duong_{who}.docx"
+
+
+def k65_for(user, raw):
+    """Đề cá nhân chứa tên cả lớp: quản trị viên thấy hết; sinh viên chỉ thấy dòng STT của mình (không có STT thì không thấy gì)."""
+    if user and user.get("role") == "admin":
+        return raw
+    try:
+        d = json.loads(raw)
+    except ValueError:
+        return b"{}"
+    stt = user.get("stt") if user else None
+    if not d.get("rows") or stt is None:
+        return b"{}"
+    d["rows"] = [r for r in d["rows"] if r.get("stt") == stt]
+    return json.dumps(d, ensure_ascii=False).encode()
