@@ -1,6 +1,6 @@
 /* Trang quản trị — dùng biến và thành phần của app.css (phong cách bản vẽ kỹ thuật) */
 header { position: static; }
-.hdr-link { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--ink); border-radius: 2px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500; }
+.hdr-link { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 500; }
 .hdr-link:hover { background: var(--ink); color: var(--bg); }
 .adm { max-width: 1280px; margin: 0 auto; padding: 16px 24px 80px; }
 .adm-tabs { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 14px; }
@@ -11,14 +11,14 @@ header { position: static; }
 
 /* Ô số liệu */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
-.tile { border-top: 1px solid var(--ink); padding: 8px 2px 4px; }
+.tile { border-top: 1px solid var(--line); padding: 8px 2px 4px; }
 .tile .l { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
 .tile .v { font-size: 32px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .tile .s { font-size: 11.5px; color: var(--mute); }
-.tile.hi { border-top: 3px solid var(--primary); } .tile.hi .v { color: var(--primary); }
+.tile.hi { border-top: 3px solid var(--bad); } .tile.hi .v { color: var(--bad); }
 .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
 @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
-.mini-title { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; border-top: 1px solid var(--ink); padding-top: 8px; }
+.mini-title { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; border-top: 1px solid var(--line); padding-top: 8px; }
 
 .chart { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding: 0 2px 22px; border-bottom: 1px solid var(--ink); position: relative; }
 .chart .bar { flex: 1; background: var(--ink); min-height: 2px; position: relative; }
@@ -44,17 +44,17 @@ header { position: static; }
 .code-hint { font-family: Consolas, "Cascadia Mono", monospace; letter-spacing: .06em; color: var(--mute); }
 .pill { display: inline-block; padding: 1px 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--ink); }
 .pill.active { background: var(--ink); color: var(--bg); }
-.pill.disabled { background: var(--primary); border-color: var(--primary); color: #fff; }
-.pill.expired { background: transparent; color: var(--primary); border-color: var(--primary); }
+.pill.disabled { background: var(--bad); border-color: var(--bad); color: #fff; }
+.pill.expired { background: transparent; color: var(--bad); border-color: var(--bad); }
 .pill.admin { background: transparent; }
 .row-acts { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
 .row-acts button { padding: 3px 9px; font-size: 12px; }
 .row-acts button.danger:hover:not(:disabled) { background: var(--bad); border-color: var(--bad); color: #fff; }
-.k-login { color: var(--ink); } .k-login_fail { color: var(--primary); font-weight: 700; } .k-docx { font-weight: 600; }
+.k-login { color: var(--ink); } .k-login_fail { color: var(--bad); font-weight: 700; } .k-docx { font-weight: 600; }
 
 /* Hộp thoại */
-dialog { border: 1px solid var(--ink); border-top: 4px solid var(--ink); padding: 22px 24px; background: var(--card); color: var(--ink); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
-dialog::backdrop { background: rgba(22, 20, 15, .45); }
+dialog { border: 1px solid var(--line); border-top: 4px solid var(--line); padding: 22px 24px; background: var(--card); color: var(--ink); width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
+dialog::backdrop { background: rgba(31, 42, 68, .45); }
 dialog h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
 .fields .span-2 { grid-column: 1 / -1; }
@@ -62,11 +62,11 @@ dialog h3 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter
 .fields label.check input { width: auto; }
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
 .dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-strong); }
-.dlg-err { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--primary); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: 13px; }
+.dlg-err { margin-top: 8px; padding: 8px 12px; border-left: 4px solid var(--bad); background: var(--bad-bg); color: var(--bad); font-weight: 600; font-size: 13px; }
 dialog textarea { width: 100%; font: 13px/1.5 Consolas, "Cascadia Mono", monospace; }
 dialog code { background: var(--surface-subtle); padding: 0 4px; }
 .warn-line { margin: 0 0 10px; padding: 8px 12px; border-left: 4px solid var(--sand); background: var(--surface-subtle); font-size: 13px; }
-.codes-scroll { max-height: 46vh; overflow: auto; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.codes-scroll { max-height: 46vh; overflow: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 #codes-table td { padding: 6px 8px; font-size: 13px; }
 #codes-table td.code { font: 700 17px/1 Consolas, "Cascadia Mono", monospace; letter-spacing: .14em; white-space: nowrap; }
 

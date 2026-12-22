@@ -339,8 +339,8 @@ function updateAltPreview(altEl){
     tier: tr.querySelector("[data-k=tier]")?.value || "mong"
   }));
   const totalH = rows.reduce((s, r) => s + (r.h > 0 ? r.h : 0), 0);
-  const matTones = ["#16140f", "#34312a", "#4f4b41"];
-  const mongTones = ["#efe7d2", "#e5dabc", "#d9cba6"];
+  const matTones = ["#2b3a5c", "#3d4f78", "#53689a"];
+  const mongTones = ["#f3e6c4", "#ead8a8", "#dfc88c"];
   let matIdx = 0, mongIdx = 0;
   const scale = totalH > 85 ? (210 / totalH) : 2.5;
   const bandsHtml = rows.length ? rows.map(r => {
@@ -457,12 +457,12 @@ async function post(url, body){
   return r;
 }
 function figHtml(b){
-  const cols = ["#16140f", "#34312a", "#efe7d2", "#e0d3b0"];
+  const cols = ["#2b3a5c", "#3d4f78", "#f3e6c4", "#ead8a8"];
   const dark = [true, true, false, false];
   const fmt = v => (v===null||v===undefined) ? "" : String(v).replace(".", ",");
   const rows = (b.layers || []).map((L, i) => {
     const px = Math.max(Number(L.h) || 0, 4) * 4;
-    return `<div class="fig-layer" style="height:${px}px;background:${cols[i % cols.length]};color:${dark[i % cols.length] ? "#f4f0e6" : "#16140f"}">
+    return `<div class="fig-layer" style="height:${px}px;background:${cols[i % cols.length]};color:${dark[i % cols.length] ? "#f5f7fb" : "#1f2a44"}">
       <span class="fig-h">${esc(fmt(L.h))} cm</span>
       <span class="fig-name">${esc(L.name)} (E = ${esc(fmt(L.Ev))} MPa)</span>
     </div>`;
